@@ -7,24 +7,28 @@ const experiences = [
     title: "Day Trips",
     description: "Discover the beauty beyond the ordinary.",
     image: "/daytrips.jpg",
+    alt: "Sunset over the sea and distant islands, seen from a car window on a winding coastal road",
     href: "#day-trips",
   },
   {
     title: "Weddings",
     description: "Celebrate your moments in a remarkable setting.",
     image: "/weddings.jpg",
+    alt: "Wedding rings on a leather-bound book beside white roses, with a couple holding hands in a garden behind",
     href: "#weddings",
   },
   {
     title: "Stay",
     description: "Slow down, settle in and feel at home.",
     image: "/stay.jpg",
+    alt: "Olive-green glamping tent among pine trees, with a camp table, kettle and folding chairs outside",
     href: "#stay",
   },
   {
     title: "Dining",
     description: "Make every meal part of the experience.",
     image: "/dining.jpg",
+    alt: "Shaded outdoor lounge under tropical trees with pallet sofas, a hammock and a bar",
     href: "#dining",
   },
 ];
@@ -182,7 +186,7 @@ export default function HomeHero() {
                     aria-hidden={position !== "active"}
                     tabIndex={position === "active" ? 0 : -1}
                   >
-                    <img src={experience.image} alt={experience.title} />
+                    <img src={experience.image} alt={experience.alt} />
                     <span className="card-caption">
                       <strong>{experience.title}</strong>
                       <small>Explore experience</small>
