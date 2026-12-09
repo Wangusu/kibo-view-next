@@ -1,36 +1,51 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://github.com/vercel/next.js/tree/canary/packages/create-next-app).
+# Kibo View
 
-## Getting Started
+Website for Kibo View, a working farm lodge around Kilimanjaro, Tanzania. Guests stay in glamping tents, enjoy food from the garden and can book day trips and weddings. The site is a single homepage with an introduction, an experiences carousel and an FAQ.
 
-First, run the development server:
+## Tech
+
+- [Next.js](https://nextjs.org) (App Router) with React
+- Plain CSS in `app/globals.css`
+- Fonts (DM Sans and Montserrat) loaded from Google Fonts through a CSS `@import`
+
+Node.js 20.9 or newer is required.
+
+## Getting started
 
 ```bash
+npm install
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open [http://localhost:3000](http://localhost:3000) to see the site. Pages update as you edit files.
 
-You can start editing the page by modifying `app/page.js`. The page auto-updates as you edit the file.
+Other scripts:
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+| Command         | What it does                      |
+| --------------- | --------------------------------- |
+| `npm run build` | Create a production build         |
+| `npm run start` | Serve the production build        |
+| `npm run lint`  | Run ESLint                        |
 
-## Learn More
+## Project structure
 
-To learn more about Next.js, take a look at the following resources:
+```
+app/
+  layout.js        Root layout, page title and meta description
+  page.js          Homepage (server component): hero + FAQ inside <main>
+  home-hero.js     Client component: header, navigation, hero and experiences carousel
+  faq-section.js   FAQ accordion and FAQPage structured data (JSON-LD)
+  faq-data.js      FAQ questions and answers
+  globals.css      All site styles
+public/            Images and logo
+```
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## Editing the FAQ
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+The questions and answers live in `app/faq-data.js`. The visible FAQ and the FAQPage structured data are both built from that one list, so editing it updates both. Answers are written only from facts already on the site; add details such as prices, check-in times or policies there once they are confirmed.
 
-## Deploy on Vercel
+Note that Google stopped showing FAQ rich results in May 2026, so the structured data will not produce a special listing. The visible FAQ text is what helps search. The structured data is optional and can be removed from `app/faq-section.js` without affecting the page.
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+## Next.js version
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+This project uses a recent Next.js release whose APIs and conventions may differ from older versions. Before changing framework-level code, read the bundled guides in `node_modules/next/dist/docs/` (see `AGENTS.md`).
